@@ -18,6 +18,17 @@ const config: ExtensionConfig = {
   download_url_template: 'https://github.com/any-listen/any-listen-extension-lx-list-transform/releases/download/v{version}',
   icon: './resources/icon.png',
   contributes: {
+    settings: [
+      {
+        field: 'addListType',
+        name: '{settings.addListType}',
+        description: '{settings.addListTypeDescription}',
+        type: 'selection',
+        enum: ['top', 'bottom'],
+        enumName: ['{settings.addListTypeTop}', '{settings.addListTypeBottom}'],
+        default: 'top',
+      },
+    ],
     commands: [
       {
         command: 'listTransform',

@@ -11,6 +11,7 @@ export const app = api.app
 export const version = api.env.version
 export const registerResourceAction = api.registerResourceAction
 export const command = api.command
+export const configuration = api.configuration
 
 export const request = api.request!
 export const t = api.t

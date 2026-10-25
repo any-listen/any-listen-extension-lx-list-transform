@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import { t } from './hostApi'
+import { configuration, t } from './hostApi'
+
+type AddListType = 'top' | 'bottom'
 
 const listData: AnyListen_API.ListDataFull = {
   defaultList: {
@@ -97,8 +99,8 @@ const buildQualitys = (lx: Record<string, Record<string, any>>) => {
     return acc
   }, {})
 }
-const buildMusicInfo = (lx: Record<string, any>, time: number, count: number, idx: number) => {
-  const createTime = time + idx / count
+const buildMusicInfo = (lx: Record<string, any>, addListType: AddListType, time: number, count: number, idx: number) => {
+  const createTime = time + (addListType === 'top' ? count - idx : idx) / count
   if (lx.source === 'local') {
     return {
       id: lx.id,
@@ -149,7 +151,7 @@ const buildMusicInfo = (lx: Record<string, any>, time: number, count: number, id
   }
   return info
 }
-const buildUserList = (list: ListData): AnyListen_API.ListDataFull['userList'][number] => {
+const buildUserList = (list: ListData, addListType: AddListType): AnyListen_API.ListDataFull['userList'][number] => {
   if (list.sourceListId) {
     const sourceId = list.sourceListId as string
     const isBoard = sourceId.startsWith('board__')
@@ -169,7 +171,7 @@ const buildUserList = (list: ListData): AnyListen_API.ListDataFull['userList'][n
         syncTime: 0,
       },
       list: filterMusicList(list.list).map((musicInfo, idx) =>
-        buildMusicInfo(fixNewMusicInfoQuality(musicInfo), time, list.list.length, idx)
+        buildMusicInfo(fixNewMusicInfoQuality(musicInfo), addListType, time, list.list.length, idx)
       ),
     }
     if (isBoard) (newList.meta as Record<string, any>).date = ''
@@ -188,7 +190,7 @@ const buildUserList = (list: ListData): AnyListen_API.ListDataFull['userList'][n
       ...userList.meta,
     },
     list: filterMusicList(list.list).map((musicInfo, idx) =>
-      buildMusicInfo(fixNewMusicInfoQuality(musicInfo), time, list.list.length, idx)
+      buildMusicInfo(fixNewMusicInfoQuality(musicInfo), addListType, time, list.list.length, idx)
     ),
   }
   newList.meta.songCount = newList.list.length
@@ -196,25 +198,25 @@ const buildUserList = (list: ListData): AnyListen_API.ListDataFull['userList'][n
   return newList
 }
 
-const buildPlayList = (data: ListData[]) => {
+const buildPlayList = (data: ListData[], addListType: AddListType) => {
   const defaultList = filterMusicList(data.shift()!.list)
   const loveList = filterMusicList(data.shift()!.list)
   const time = Date.now()
   listData.defaultList.list = defaultList.map((musicInfo, idx) =>
-    buildMusicInfo(fixNewMusicInfoQuality(musicInfo), time, defaultList.length, idx)
+    buildMusicInfo(fixNewMusicInfoQuality(musicInfo), addListType, time, defaultList.length, idx)
   )
   listData.defaultList.meta.songCount = listData.defaultList.list.length
   listData.loveList.list = loveList.map((musicInfo, idx) =>
-    buildMusicInfo(fixNewMusicInfoQuality(musicInfo), time, loveList.length, idx)
+    buildMusicInfo(fixNewMusicInfoQuality(musicInfo), addListType, time, loveList.length, idx)
   )
   listData.loveList.meta.songCount = listData.loveList.list.length
-  listData.userList = data.map(buildUserList)
+  listData.userList = data.map((item) => buildUserList(item, addListType))
 
   return buildBackupData(listData)
 }
-const buildListPart = (data: ListData) => {
+const buildListPart = (data: ListData, addListType: AddListType) => {
   return buildBackupData({
-    userList: [buildUserList(data)],
+    userList: [buildUserList(data, addListType)],
   })
 }
 
@@ -243,13 +245,14 @@ export type DataType =
       type: 'unsupported'
     }
 export const transform = async (data: DataType) => {
+  const addListType = (await configuration.getConfigs<[AddListType]>(['addListType']))[0] ?? 'top'
   switch (data.type) {
     case 'playList_v2':
-      return JSON.stringify(buildPlayList(data.data))
+      return JSON.stringify(buildPlayList(data.data, addListType))
     case 'allData_v2':
-      return JSON.stringify(buildPlayList(data.playList))
+      return JSON.stringify(buildPlayList(data.playList, addListType))
     case 'playListPart_v2':
-      return JSON.stringify(buildListPart(data.data))
+      return JSON.stringify(buildListPart(data.data, addListType))
     default:
       throw new Error(t('unsupported_file_type'))
   }
