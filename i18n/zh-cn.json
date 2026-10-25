@@ -9,7 +9,7 @@
   "select_save_path": "选择转换数据保存位置",
   "settings.addListType": "添加歌曲到列表的位置",
   "settings.addListTypeBottom": "底部",
-  "settings.addListTypeDescription": "该选项用于在转换列表时，决定靠近顶部还是底部歌曲的创建时间更新",
+  "settings.addListTypeDescription": "该选项用于在转换列表时，决定列表顶部还是底部的歌曲的创建时间更近",
   "settings.addListTypeTop": "顶部",
   "unsupported_file_type": "不支持的文件类型，请确保文件来自 LX Music 导出的列表备份文件或单列表文件"
 }

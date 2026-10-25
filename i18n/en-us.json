@@ -9,7 +9,7 @@
   "select_save_path": "Choose where to save converted data",
   "settings.addListType": "Add song to list position",
   "settings.addListTypeBottom": "Bottom",
-  "settings.addListTypeDescription": "This option is used to decide whether to update the creation time of songs near the top or bottom when converting a list.",
+  "settings.addListTypeDescription": "This option is used to decide whether the songs at the top or bottom of the list were created more recently when converting the list.",
   "settings.addListTypeTop": "Top",
   "unsupported_file_type": "Unsupported file type, please make sure the file comes from a list backup file or single list file exported by LX Music"
 }
