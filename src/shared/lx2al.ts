@@ -97,7 +97,8 @@ const buildQualitys = (lx: Record<string, Record<string, any>>) => {
     return acc
   }, {})
 }
-const buildMusicInfo = (lx: Record<string, any>) => {
+const buildMusicInfo = (lx: Record<string, any>, time: number, count: number, idx: number) => {
+  const createTime = time + idx / count
   if (lx.source === 'local') {
     return {
       id: lx.id,
@@ -108,9 +109,9 @@ const buildMusicInfo = (lx: Record<string, any>) => {
       meta: {
         albumName: lx.meta.albumName || '',
         musicId: lx.id,
-        createTime: 0,
-        posTime: 0,
-        updateTime: 0,
+        createTime,
+        posTime: createTime,
+        updateTime: createTime,
         sizeStr: '',
         picUrl: lx.meta.picUrl || '',
         bitrateLabel: '',
@@ -132,9 +133,9 @@ const buildMusicInfo = (lx: Record<string, any>) => {
       source: lx.source,
       musicId: String(lx.meta.id || lx.meta.songId),
       qualitys: buildQualitys(_qualitys as Record<string, Record<string, any>>),
-      createTime: 0,
-      posTime: 0,
-      updateTime: 0,
+      createTime,
+      posTime: createTime,
+      updateTime: createTime,
     },
   }
   if (info.meta.source == 'kg') {
@@ -152,6 +153,7 @@ const buildUserList = (list: ListData): AnyListen_API.ListDataFull['userList'][n
   if (list.sourceListId) {
     const sourceId = list.sourceListId as string
     const isBoard = sourceId.startsWith('board__')
+    const time = Date.now()
     const newList: AnyListen_API.ListDataFull['userList'][number] = {
       id: generateId(),
       name: list.name as string,
@@ -166,7 +168,9 @@ const buildUserList = (list: ListData): AnyListen_API.ListDataFull['userList'][n
         syncId: isBoard ? sourceId.replace(`board__${list.source as string}__`, '') : sourceId,
         syncTime: 0,
       },
-      list: filterMusicList(list.list).map((musicInfo) => buildMusicInfo(fixNewMusicInfoQuality(musicInfo))),
+      list: filterMusicList(list.list).map((musicInfo, idx) =>
+        buildMusicInfo(fixNewMusicInfoQuality(musicInfo), time, list.list.length, idx)
+      ),
     }
     if (isBoard) (newList.meta as Record<string, any>).date = ''
     newList.meta.songCount = newList.list.length
@@ -174,6 +178,7 @@ const buildUserList = (list: ListData): AnyListen_API.ListDataFull['userList'][n
     return newList
   }
 
+  const time = Date.now()
   const newList: GeneralUserListItem = {
     id: generateId(),
     name: list.name as string,
@@ -182,7 +187,9 @@ const buildUserList = (list: ListData): AnyListen_API.ListDataFull['userList'][n
     meta: {
       ...userList.meta,
     },
-    list: filterMusicList(list.list).map((musicInfo) => buildMusicInfo(fixNewMusicInfoQuality(musicInfo))),
+    list: filterMusicList(list.list).map((musicInfo, idx) =>
+      buildMusicInfo(fixNewMusicInfoQuality(musicInfo), time, list.list.length, idx)
+    ),
   }
   newList.meta.songCount = newList.list.length
 
@@ -192,9 +199,14 @@ const buildUserList = (list: ListData): AnyListen_API.ListDataFull['userList'][n
 const buildPlayList = (data: ListData[]) => {
   const defaultList = filterMusicList(data.shift()!.list)
   const loveList = filterMusicList(data.shift()!.list)
-  listData.defaultList.list = defaultList.map((musicInfo) => buildMusicInfo(fixNewMusicInfoQuality(musicInfo)))
+  const time = Date.now()
+  listData.defaultList.list = defaultList.map((musicInfo, idx) =>
+    buildMusicInfo(fixNewMusicInfoQuality(musicInfo), time, defaultList.length, idx)
+  )
   listData.defaultList.meta.songCount = listData.defaultList.list.length
-  listData.loveList.list = loveList.map((musicInfo) => buildMusicInfo(fixNewMusicInfoQuality(musicInfo)))
+  listData.loveList.list = loveList.map((musicInfo, idx) =>
+    buildMusicInfo(fixNewMusicInfoQuality(musicInfo), time, loveList.length, idx)
+  )
   listData.loveList.meta.songCount = listData.loveList.list.length
   listData.userList = data.map(buildUserList)
 
