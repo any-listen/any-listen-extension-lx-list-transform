@@ -1,15 +1,15 @@
 {
-  "description": "Convert LX Music list data to Any Listen list data",
+  "description": "Convert LX Music playlist data for Any Listen",
   "failed_to_transform_list": "Conversion failed: {msg}",
-  "list_transform": "Convert LX Music list data",
-  "list_transform_description": "Convert LX Music’s list backup data to Any Listen",
+  "list_transform": "Convert LX Music playlists",
+  "list_transform_description": "Convert LX Music playlist backup data for use in Any Listen",
   "list_transformed_successfully": "Conversion completed",
   "save": "Save",
-  "select_lx_list_file": "Select LX Music List Backup File",
+  "select_lx_list_file": "Select LX Music playlist backup file",
   "select_save_path": "Choose where to save converted data",
-  "settings.addListType": "Add song to list position",
+  "settings.addListType": "Where to place added tracks",
   "settings.addListTypeBottom": "Bottom",
-  "settings.addListTypeDescription": "This option is used to decide whether the songs at the top or bottom of the list were created more recently when converting the list.",
+  "settings.addListTypeDescription": "Determines whether tracks at the top or bottom of the list are treated as more recently added during conversion.",
   "settings.addListTypeTop": "Top",
-  "unsupported_file_type": "Unsupported file type, please make sure the file comes from a list backup file or single list file exported by LX Music"
+  "unsupported_file_type": "Unsupported file type. Make sure the file is a playlist backup or single playlist exported from LX Music."
 }

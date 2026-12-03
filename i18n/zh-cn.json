@@ -1,15 +1,15 @@
 {
-  "description": "将 LX Music 的列表数据转换成 Any Listen 列表数据",
+  "description": "将 LX Music 列表数据转换为 Any Listen 列表数据",
   "failed_to_transform_list": "转换失败：{msg}",
   "list_transform": "转换 LX Music 列表数据",
-  "list_transform_description": "将 LX Music 的列表备份数据转换到 Any Listen",
+  "list_transform_description": "将 LX Music 的列表备份数据转换为 Any Listen 数据",
   "list_transformed_successfully": "转换完成",
   "save": "保存",
   "select_lx_list_file": "选择 LX Music 列表备份文件",
-  "select_save_path": "选择转换数据保存位置",
-  "settings.addListType": "添加歌曲到列表的位置",
+  "select_save_path": "选择转换后数据的保存位置",
+  "settings.addListType": "转换时添加歌曲的列表位置",
   "settings.addListTypeBottom": "底部",
-  "settings.addListTypeDescription": "该选项用于在转换列表时，决定列表顶部还是底部的歌曲的创建时间更近",
+  "settings.addListTypeDescription": "用于在转换列表时，判断列表顶部还是底部的歌曲创建时间更新。",
   "settings.addListTypeTop": "顶部",
-  "unsupported_file_type": "不支持的文件类型，请确保文件来自 LX Music 导出的列表备份文件或单列表文件"
+  "unsupported_file_type": "不支持的文件类型，请确认文件为 LX Music 导出的列表备份文件或单个列表文件。"
 }
