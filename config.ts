@@ -11,7 +11,7 @@ const config: ExtensionConfig = {
   version: pkg.version,
   homepage: pkg.homepage,
   license: pkg.license,
-  target_engine: '1.4.0',
+  target_engine: '1.5.0',
   readme: path.join(import.meta.dirname, 'README.md'),
   categories: [],
   tags: [],

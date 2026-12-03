@@ -1,3 +1,3 @@
 Fix
 
-- improve description for song list position setting in conversion
+- support 1.5.0 engine
